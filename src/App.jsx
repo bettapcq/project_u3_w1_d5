@@ -15,8 +15,11 @@ function App() {
       <Row className="flex-column flex-gor-1">
         <MoviesList saga="american pie" sagaTitle="The American Pie saga" />
         <MoviesList saga="matrix" sagaTitle="The Matrix saga" />
+        <MoviesList saga="hunger games" sagaTitle="The Hunger Games saga" />
         <MoviesList saga="scary movie" sagaTitle="The Scary Movie saga" />
-        <MoviesList saga="harry potter" sagaTitle="The Harry Potter saga" />
+      </Row>
+      <Row>
+        
       </Row>
       <Footer />
     </>

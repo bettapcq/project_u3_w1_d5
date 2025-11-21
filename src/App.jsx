@@ -12,7 +12,7 @@ function App() {
     <>
       <MyNav />
       <HomeTitle />
-      <Row ClassName="flex-column flex-gor-1">
+      <Row className="flex-column flex-gor-1">
         <MoviesList saga="american pie" sagaTitle="The American Pie saga" />
         <MoviesList saga="matrix" sagaTitle="The Matrix saga" />
         <MoviesList saga="scary movie" sagaTitle="The Scary Movie saga" />

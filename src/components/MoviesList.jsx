@@ -1,13 +1,14 @@
 import { Component } from 'react';
 import { Row, Col } from 'react-bootstrap';
 import SingleMovie from './SingleMovie';
+import Spinner from 'react-bootstrap/spinner';
+import { Alert } from 'react-bootstrap';
 
 class MoviesList extends Component {
   state = {
     movies: [],
     loading: true,
     error: false
-    // imdb: this.props.imdb
   };
 
   getMovies = () => {
@@ -22,8 +23,8 @@ class MoviesList extends Component {
         }
       })
       .then((moviesObject) => {
-        console.log('oggetto movies: ', moviesObject);
-        console.log('array Films: ', moviesObject.Search);
+        // console.log('oggetto movies: ', moviesObject);
+        // console.log('array Films: ', moviesObject.Search);
         this.setState({
           movies: moviesObject.Search,
           loading: false
@@ -45,10 +46,22 @@ class MoviesList extends Component {
   render() {
     return (
       <Row className="flex-column bg-body-tertiary px-4" data-bs-theme="dark">
-        <Col >
+        <Col>
           <h4 className="text-light">{this.props.sagaTitle}</h4>
         </Col>
         <Col>
+          {this.state.loading && (
+            <div className="text-center">
+              <Spinner animation="border" variant="success" />
+            </div>
+          )}
+          {!this.state.loading && (
+            <>
+              {this.state.error && (
+                <Alert variant="danger">Errore nel caricamento</Alert>
+              )}
+            </>
+          )}
           <Row className="overflow-x-auto flex-nowrap hide-scrollbar g-1">
             {this.state.movies.map((movie) => {
               return (
